@@ -1,0 +1,164 @@
+/* Importar tipografías góticas */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=MedievalSharp&family=UnifrakturMaguntia&family=Grenze+Gotisch:wght@300;400;700&display=swap');
+
+/* Tema personalizado de Angular Material */
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+
+/* Override del tema para estilo gótico */
+.mat-mdc-card {
+  background: rgba(10, 10, 15, 0.9) !important;
+  border: 1px solid #2a2a3a !important;
+  border-radius: 12px !important;
+}
+
+.mat-mdc-button {
+  font-family: 'Cinzel', serif !important;
+  letter-spacing: 1px;
+}
+
+.mat-mdc-raised-button {
+  background: linear-gradient(45deg, #8b0000, #4a004a) !important;
+  color: white !important;
+  border-radius: 8px !important;
+}
+
+.mat-mdc-form-field {
+  width: 100%;
+}
+
+.mat-mdc-input-element {
+  color: #e0e0e0 !important;
+  font-family: 'Cinzel', serif;
+}
+
+.mat-mdc-form-field-label {
+  color: #8b0000 !important;
+}
+
+.mat-mdc-progress-spinner circle {
+  stroke: #8b0000 !important;
+}
+
+/* Paleta de colores gótica */
+:root {
+  --gothic-black: #0a0a0a;
+  --gothic-dark: #1a1a2e;
+  --gothic-darker: #0f0c29;
+  --gothic-purple: #4a004a;
+  --gothic-red: #8b0000;
+  --gothic-blood: #a30000;
+  --gothic-gold: #d4af37;
+  --gothic-silver: #c0c0c0;
+  --gothic-marble: #e8e8e8;
+  --gothic-rust: #b7410e;
+}
+
+/* Aplicar tema oscuro global */
+body {
+  background: linear-gradient(135deg, 
+    var(--gothic-black) 0%, 
+    var(--gothic-dark) 50%, 
+    var(--gothic-darker) 100%);
+  color: var(--gothic-marble);
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  min-height: 100vh;
+  margin: 0;
+}
+
+/* Scrollbar gótica */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--gothic-dark);
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--gothic-red), var(--gothic-purple));
+  border-radius: 6px;
+  border: 2px solid var(--gothic-dark);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(var(--gothic-blood), #5a005a);
+}
+
+/* Efectos góticos */
+.gothic-shadow {
+  box-shadow: 
+    0 4px 6px rgba(0, 0, 0, 0.5),
+    0 0 20px rgba(139, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.gothic-border {
+  border: 2px solid var(--gothic-red);
+  position: relative;
+}
+
+.gothic-border::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  border: 1px solid rgba(139, 0, 0, 0.3);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.gothic-text {
+  font-family: 'Grenze Gotisch', cursive;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Animaciones góticas */
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { 
+    box-shadow: 0 0 5px var(--gothic-red);
+  }
+  50% { 
+    box-shadow: 0 0 20px var(--gothic-red), 0 0 30px var(--gothic-purple);
+  }
+}
+
+.flicker {
+  animation: flicker 3s infinite;
+}
+
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.pulse-glow {
+  animation: pulse-glow 4s infinite;
+}
+
+/* Utilidades */
+.text-gothic-red { color: var(--gothic-red); }
+.text-gothic-gold { color: var(--gothic-gold); }
+.text-gothic-silver { color: var(--gothic-silver); }
+
+.bg-gothic-dark { background: var(--gothic-dark); }
+.bg-gothic-darker { background: var(--gothic-darker); }
+.bg-gothic-gradient {
+  background: linear-gradient(135deg, var(--gothic-darker), var(--gothic-dark));
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .mobile-hidden { display: none; }
+}
